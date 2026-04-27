@@ -1,0 +1,594 @@
+<!-- Chosen Palette: Warm Neutrals with Strategic Accents (Slate/Stone base, Emerald Green for growth/capital, Amber for pain points) -->
+<!-- Application Structure Plan: A centralized "Growth OS" Dashboard. It abandons the linear document format of the source report. Instead, it uses a modular layout: 1. Executive Summary/Hero, 2. Interactive Target Acquisition (toggleable avatars), 3. Data-driven Market Intel (charts showing the 'Why Now'), 4. Guerrilla Playbook (actionable tactics), and 5. The Arsenal (a sortable data table of the funding network). This structure allows a consultant or internal team to instantly find the specific "Sniper" angle they need to deploy without scrolling through pages of text. -->
+<!-- Visualization & Content Choices: 
+  - Target Audience -> Goal: Compare/Inform -> Interactive Tabbed Cards -> Justifies moving away from generic demographics to specific 'Bleeding Neck' personas. JS handles state.
+  - Cash Flow Problem -> Goal: Compare -> Bar Chart (Chart.js) -> Visually proves the "Float Trap" created by platforms like Amazon/Ad networks vs Moonshine's solution.
+  - Market Gap -> Goal: Inform -> Doughnut Chart (Chart.js) -> Shows the massive blue ocean opportunity ignored by traditional brokers.
+  - Funding Capacity -> Goal: Organize -> Dynamic HTML Table -> Transforms the raw CSV database into a clear, scannable "Arsenal" of liquidity tools.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moonshine Capital | Market Sniper OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            800: '#292524',
+                            900: '#1c1917',
+                        },
+                        emerald: {
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        amber: {
+                            500: '#f59e0b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* CRITICAL CHART CONTAINER STYLING */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        
+        /* Custom Scrollbar for the data table */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f5f5f4; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d6d3d1; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a8a29e; 
+        }
+
+        /* Unicode Icon Styling for consistency without SVGs */
+        .ui-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-style: normal;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <span class="ui-icon text-2xl text-emerald-700">&#x1F3AF;</span> <!-- Target Icon -->
+                    <span class="font-black text-xl tracking-tight text-stone-900">MOONSHINE<span class="text-emerald-600">CAPITAL</span> <span class="font-mono text-xs text-stone-500 font-normal ml-2 bg-stone-100 px-2 py-1 rounded">OS_v1.0</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#targeting" class="text-sm font-semibold text-stone-600 hover:text-emerald-600 transition-colors">Targeting</a>
+                    <a href="#intel" class="text-sm font-semibold text-stone-600 hover:text-emerald-600 transition-colors">Market Intel</a>
+                    <a href="#playbook" class="text-sm font-semibold text-stone-600 hover:text-emerald-600 transition-colors">The Playbook</a>
+                    <a href="#arsenal" class="text-sm font-semibold text-stone-600 hover:text-emerald-600 transition-colors">Liquidity Arsenal</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Executive Summary -->
+    <header class="py-20 bg-white border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-wide mb-6 border border-amber-200">
+                    <span class="ui-icon">&#x26A0;&#xFE0F;</span> <!-- Warning Icon -->
+                    CONFIDENTIAL: HYPER-GROWTH BATTLE PLAN
+                </div>
+                <h1 class="text-4xl md:text-5xl font-black text-stone-900 leading-tight mb-6">
+                    Stop Selling "Alternative Lending". <br>Start Selling <span class="text-emerald-600 border-b-4 border-emerald-200 pb-1">Velocity.</span>
+                </h1>
+                <p class="text-lg text-stone-600 leading-relaxed mb-8">
+                    This interactive operating system synthesizes Moonshine Capital's unique market positioning. We are abandoning the "Broad Lie" of targeting generic "Small Business Owners." Instead, we deploy Guerrilla Warfare tactics to locate specific micro-niches experiencing acute liquidity crises—weaponizing our funding network to unclog their cash flow.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#targeting" class="bg-stone-900 hover:bg-stone-800 text-white font-bold py-3 px-6 rounded-lg transition-colors shadow-md flex items-center gap-2">
+                        Initialize Targets <span class="ui-icon">&#x2193;</span> <!-- Down Arrow -->
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+        <!-- Phase 1: Target Acquisition -->
+        <section id="targeting" class="scroll-mt-24">
+            <div class="mb-10 border-b border-stone-200 pb-6">
+                <h2 class="text-3xl font-black text-stone-900 mb-4 flex items-center gap-3">
+                    <span class="ui-icon text-emerald-600">&#x1F464;</span> <!-- Bust in silhouette -->
+                    Phase 1: The "Sniper" Avatars
+                </h2>
+                <p class="text-lg text-stone-600 max-w-4xl">
+                    The industry wastes millions targeting "businesses that need money." This section isolates our actual, highly-profitable avatars. These are entities with a specific <strong>"Bleeding Neck"</strong> problem where lack of capital is actively destroying their primary revenue stream today. Click the profiles below to reveal the Sniper Truth.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Avatar Selector -->
+                <div class="lg:col-span-4 space-y-3">
+                    <div class="text-xs font-bold text-stone-500 uppercase tracking-widest mb-4">Select Target Avatar</div>
+                    
+                    <button onclick="selectAvatar('fba')" id="btn-fba" class="w-full text-left p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 transition-all flex items-center gap-4 group">
+                        <div class="w-12 h-12 rounded-full bg-white border border-emerald-200 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">&#x1F4E6;</div>
+                        <div>
+                            <div class="font-bold text-stone-900">The "Float-Trapped" Seller</div>
+                            <div class="text-sm text-stone-600">E-com / Amazon FBA</div>
+                        </div>
+                    </button>
+
+                    <button onclick="selectAvatar('agency')" id="btn-agency" class="w-full text-left p-4 rounded-xl border-2 border-stone-200 bg-white hover:border-stone-300 transition-all flex items-center gap-4 group">
+                        <div class="w-12 h-12 rounded-full bg-stone-100 border border-stone-200 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">&#x1F4BB;</div>
+                        <div>
+                            <div class="font-bold text-stone-900">The "Churning" Agency</div>
+                            <div class="text-sm text-stone-600">B2B SaaS / Marketing</div>
+                        </div>
+                    </button>
+
+                    <button onclick="selectAvatar('contractor')" id="btn-contractor" class="w-full text-left p-4 rounded-xl border-2 border-stone-200 bg-white hover:border-stone-300 transition-all flex items-center gap-4 group">
+                        <div class="w-12 h-12 rounded-full bg-stone-100 border border-stone-200 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">&#x1F6A7;</div>
+                        <div>
+                            <div class="font-bold text-stone-900">Net-30 Nightmare</div>
+                            <div class="text-sm text-stone-600">Trades & Logistics</div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Avatar Detail View -->
+                <div class="lg:col-span-8">
+                    <div class="bg-white rounded-2xl border border-stone-200 p-8 shadow-sm h-full" id="avatar-display">
+                        <!-- Content injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 2: Market Intelligence -->
+        <section id="intel" class="scroll-mt-24">
+            <div class="mb-10 border-b border-stone-200 pb-6">
+                <h2 class="text-3xl font-black text-stone-900 mb-4 flex items-center gap-3">
+                    <span class="ui-icon text-emerald-600">&#x1F4CA;</span> <!-- Bar Chart -->
+                    Phase 2: Market Intelligence & The "Kill Shot" Data
+                </h2>
+                <p class="text-lg text-stone-600 max-w-4xl">
+                    Why is this urgent <em>right now</em>? We are capitalizing on structural shifts in the economy. Supply chain inflation, platform payment delays (like Amazon's DD+7), and maxed-out corporate credit lines have created massive, hidden capital traps. These visualizations expose the competitor gap and the core mathematical problem we solve.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Chart 1: The Float Trap -->
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <div class="mb-4">
+                        <h3 class="text-xl font-bold text-stone-900">The "Float Trap" Problem</h3>
+                        <p class="text-sm text-stone-500">Days cash is locked before reinvestment (E-com Example)</p>
+                    </div>
+                    <!-- CHART CONTAINER -->
+                    <div class="chart-container">
+                        <canvas id="floatChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-sm text-stone-600 bg-stone-50 p-3 rounded border border-stone-100">
+                        <strong>Insight:</strong> Marketplaces hold capital for ~14-20 days. Moonshine injects capital instantly, increasing inventory turnover by up to 1.5x per month.
+                    </div>
+                </div>
+
+                <!-- Chart 2: The Competitor Gap -->
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <div class="mb-4">
+                        <h3 class="text-xl font-bold text-stone-900">The Broker Blindspot</h3>
+                        <p class="text-sm text-stone-500">Where alternative lenders are currently focusing</p>
+                    </div>
+                    <!-- CHART CONTAINER -->
+                    <div class="chart-container">
+                        <canvas id="competitorChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-sm text-stone-600 bg-stone-50 p-3 rounded border border-stone-100">
+                        <strong>The Gap:</strong> 85% of brokers are fighting over prime paper in a high-rate environment. We target the ignored 15%—high-velocity businesses that need speed over rate.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 3 & 4: Offer & Playbook -->
+        <section id="playbook" class="scroll-mt-24">
+            <div class="mb-10 border-b border-stone-200 pb-6">
+                <h2 class="text-3xl font-black text-stone-900 mb-4 flex items-center gap-3">
+                    <span class="ui-icon text-emerald-600">&#x1F4D6;</span> <!-- Open Book -->
+                    Phase 3 & 4: The Guerrilla Playbook
+                </h2>
+                <p class="text-lg text-stone-600 max-w-4xl">
+                    How we go to market. We reject traditional loan officer positioning. We are "Liquidity Logistics Providers." This section outlines our core hooks, our unfair advantage guarantee, and the zero-budget tactics to acquire the first 100 high-value targets.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Positioning -->
+                <div class="bg-stone-900 rounded-2xl p-6 text-white shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl ui-icon">&#x2694;&#xFE0F;</div> <!-- Swords -->
+                    <div class="text-emerald-400 font-bold text-xs tracking-widest uppercase mb-4">Anti-Positioning</div>
+                    <h3 class="text-2xl font-black mb-4">Don't Sell Loans. Sell "Speed."</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed mb-6">
+                        If you sell a loan, you compete on APR. If you sell velocity, you compete on growth. We provide the financial infrastructure that un-bottlenecks operations.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="text-xs font-bold text-stone-300 uppercase">Sizzling Hooks:</div>
+                        <div class="bg-white/10 p-3 rounded text-sm font-medium border-l-2 border-emerald-500">
+                            "Stop letting platform limits dictate your retainer."
+                        </div>
+                        <div class="bg-white/10 p-3 rounded text-sm font-medium border-l-2 border-emerald-500">
+                            "Amazon is earning 5% on your held funds. You earn 0%."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unfair Advantage -->
+                <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                    <div class="text-amber-600 font-bold text-xs tracking-widest uppercase mb-4">The Meet or Beat Angle</div>
+                    <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 text-2xl mb-4 ui-icon">&#x1F4B0;</div> <!-- Money Bag -->
+                    <h3 class="text-xl font-black text-stone-900 mb-3">The $500 Guarantee</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Weaponize trust instantly. Offer a "Meet or Beat" challenge. If Moonshine Capital's network cannot find the mathematically best deal for their specific risk profile, we pay the prospect $500 for wasting their time. It removes friction and positions us as the ultimate authority.
+                    </p>
+                </div>
+
+                <!-- Zero Budget Tactic -->
+                <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                    <div class="text-stone-500 font-bold text-xs tracking-widest uppercase mb-4">0 to 10X Tactics</div>
+                    <div class="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center text-stone-600 text-2xl mb-4 ui-icon">&#x1F3D7;&#xFE0F;</div> <!-- Building Construction -->
+                    <h3 class="text-xl font-black text-stone-900 mb-3">The "Double Dip" Partnership Play</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed mb-4">
+                        Targeting non-competing B2B service providers (Marketing Agencies, Tax Preparers).
+                    </p>
+                    <ul class="space-y-2 text-sm text-stone-600">
+                        <li class="flex gap-2 items-start"><span class="text-emerald-500 font-bold">&#x2713;</span> Provide them a white-labeled funding portal.</li>
+                        <li class="flex gap-2 items-start"><span class="text-emerald-500 font-bold">&#x2713;</span> They offer funding to clients who "can't afford" their services.</li>
+                        <li class="flex gap-2 items-start"><span class="text-emerald-500 font-bold">&#x2713;</span> They get their retainer paid + a commission override from us.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 5: The Arsenal (Data from CSV) -->
+        <section id="arsenal" class="scroll-mt-24 mb-24">
+            <div class="mb-10 border-b border-stone-200 pb-6">
+                <h2 class="text-3xl font-black text-stone-900 mb-4 flex items-center gap-3">
+                    <span class="ui-icon text-emerald-600">&#x1F5C4;&#xFE0F;</span> <!-- File Cabinet -->
+                    The Liquidity Arsenal (Partner Network)
+                </h2>
+                <p class="text-lg text-stone-600 max-w-4xl">
+                    Our strength is not just strategy; it's capacity. This is a live view of the Moonshine Capital funding architecture sourced from our partner database. We have tools ranging from micro-advances to $10M structural lines of credit. This ensures we never say "no" to a viable target.
+                </p>
+            </div>
+
+            <div class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
+                <div class="p-4 bg-stone-50 border-b border-stone-200 flex justify-between items-center">
+                    <div class="font-bold text-stone-700 text-sm">Active Funding Partners</div>
+                    <div class="text-xs text-stone-500 bg-white px-2 py-1 rounded border border-stone-200">Total Partners Indexed: <span id="partner-count" class="font-bold text-stone-900">0</span></div>
+                </div>
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left text-sm whitespace-nowrap">
+                        <thead class="bg-stone-100 text-stone-600 font-bold uppercase text-xs tracking-wider">
+                            <tr>
+                                <th class="p-4 py-3">Partner Name</th>
+                                <th class="p-4 py-3">Type of Financing</th>
+                                <th class="p-4 py-3">Max Capacity</th>
+                                <th class="p-4 py-3">Target Industry</th>
+                                <th class="p-4 py-3">Accepts Startups?</th>
+                            </tr>
+                        </thead>
+                        <tbody id="partner-table-body" class="divide-y divide-stone-100 text-stone-700">
+                            <!-- Data injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-8 border-t border-stone-800 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-center items-center gap-2 mb-4">
+                <span class="ui-icon text-emerald-600">&#x1F3AF;</span>
+                <span class="font-black text-lg tracking-tight text-white">MOONSHINE<span class="text-emerald-600">CAPITAL</span></span>
+            </div>
+            <p class="text-sm">Guerrilla Warfare Market OS &copy; 2026. Data sourced from Distilled Funding Intelligence.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA STATE ---
+        const avatars = {
+            fba: {
+                id: 'btn-fba',
+                icon: '&#x1F4E6;',
+                name: 'The "Float-Trapped" Seller',
+                industry: 'Amazon FBA / Shopify E-com',
+                broadLie: 'They need a traditional small business loan to grow.',
+                sniperTruth: 'They don\'t need a loan; they need their own money faster. Platform payouts (DD+7) trap 20+ days of revenue. They are choking on their own success.',
+                crisisMoment: 'Q4 is approaching. They have a winning product, but $40k is stuck in Amazon\'s "Deferred Transactions" ledger. They can\'t pay their supplier for the holiday restock. If they don\'t order today, they lose their ranking.',
+                solution: 'Deploy Uncapped (up to $10M) or Revenue Advance. Position as "Unlocking Trapped Capital" to double inventory turn speed.'
+            },
+            agency: {
+                id: 'btn-agency',
+                icon: '&#x1F4BB;',
+                name: 'The "Churning" Agency',
+                industry: 'B2B SaaS / Growth Marketing',
+                broadLie: 'Agencies need loans for payroll or new office space.',
+                sniperTruth: 'Agency owners are acting as unpaid banks for their clients. Their biggest problem is client churn caused by the *client\'s* maxed-out ad spend credit cards.',
+                crisisMoment: 'The agency found a winning ad creative (ROAS is 3.5x). But the client calls and says, "Pause the campaign and the retainer, my Amex is tapped." The agency loses revenue because of the client\'s liquidity issue.',
+                solution: 'Deploy "Agency OS". Give the agency a white-labeled funding portal. The agency gets the client funded to pay the retainer AND earns an affiliate override. The "Double Dip."'
+            },
+            contractor: {
+                id: 'btn-contractor',
+                icon: '&#x1F6A7;',
+                name: 'Net-30 Nightmare',
+                industry: 'Commercial Trades / Logistics / B2B Services',
+                broadLie: 'Contractors need equipment financing.',
+                sniperTruth: 'They are bleeding out while waiting 30-60-90 days for general contractors or massive corporations to pay their invoices. They need Friday payroll money on a Tuesday.',
+                crisisMoment: 'Electrician Eddie won a $150k commercial job. But he has to buy $40k in wire and pay his crew for 4 weeks before the first draw check clears. His bank won\'t touch him without 3 years of perfect taxes.',
+                solution: 'Deploy Same-Day Business Funding or Line of Credit. Sell "Certainty" and "Payroll Security." Use DAC for rapid deployment.'
+            }
+        };
+
+        const partners = [
+            { name: 'Uncapped', type: 'E-commerce, Line of Credit', max: '$10,000,000', industry: 'E-commerce, SaaS', startup: 'Yes' },
+            { name: 'David Allen Capital (DAC)', type: 'Revenue Cash Advances, Lines of Credit', max: '$2,000,000', industry: 'General B2B, Retail, Trades', startup: 'No (Min 6 mo)' },
+            { name: 'Bank Breezy', type: 'Same-Day Funding, Working Capital', max: '$25,000', industry: 'General SMB', startup: 'No' },
+            { name: 'BadCreditLoans.com', type: 'Personal Loans (Gig Workers)', max: '$5,000', industry: 'Sole Props / Gig Workers', startup: 'Yes' },
+            { name: 'Spot Light Loans', type: 'Installment Loans', max: '$35,000', industry: 'Personal / Sole Props', startup: 'No' },
+            { name: 'MaxLend', type: 'Short Term Installment', max: '$1,250', industry: 'Micro-Funding', startup: 'No' }
+        ];
+
+        // --- INTERACTION LOGIC ---
+
+        function selectAvatar(avatarKey) {
+            const data = avatars[avatarKey];
+            
+            // Reset button styles
+            Object.values(avatars).forEach(av => {
+                const btn = document.getElementById(av.id);
+                btn.classList.remove('border-emerald-600', 'bg-emerald-50');
+                btn.classList.add('border-stone-200', 'bg-white');
+                btn.querySelector('div').classList.remove('border-emerald-200', 'bg-white');
+                btn.querySelector('div').classList.add('border-stone-200', 'bg-stone-100');
+            });
+
+            // Set active button styles
+            const activeBtn = document.getElementById(data.id);
+            activeBtn.classList.remove('border-stone-200', 'bg-white');
+            activeBtn.classList.add('border-emerald-600', 'bg-emerald-50');
+            activeBtn.querySelector('div').classList.remove('border-stone-200', 'bg-stone-100');
+            activeBtn.querySelector('div').classList.add('border-emerald-200', 'bg-white');
+
+            // Update content area
+            const display = document.getElementById('avatar-display');
+            display.innerHTML = `
+                <div class="flex items-start gap-4 mb-8">
+                    <div class="w-16 h-16 rounded-full bg-emerald-100 border-2 border-emerald-500 flex items-center justify-center text-3xl ui-icon shadow-inner">
+                        ${data.icon}
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-black text-stone-900">${data.name}</h3>
+                        <div class="text-sm font-bold text-emerald-600 uppercase tracking-wider">${data.industry}</div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <div class="text-xs font-bold text-stone-500 uppercase tracking-widest mb-2 border-b border-stone-100 pb-1">The Broad Lie (Status Quo)</div>
+                        <p class="text-stone-500 italic">"${data.broadLie}"</p>
+                    </div>
+                    
+                    <div class="bg-stone-50 p-4 rounded-xl border border-stone-200">
+                        <div class="text-xs font-bold text-emerald-700 uppercase tracking-widest mb-2 border-b border-stone-200 pb-1 flex items-center gap-2">
+                            <span class="ui-icon">&#x1F3AF;</span> The Sniper Truth
+                        </div>
+                        <p class="text-stone-900 font-medium leading-relaxed">${data.sniperTruth}</p>
+                    </div>
+
+                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                        <div class="text-xs font-bold text-amber-700 uppercase tracking-widest mb-2 border-b border-amber-200 pb-1 flex items-center gap-2">
+                            <span class="ui-icon">&#x26A0;&#xFE0F;</span> The Crisis Moment (Purchase Trigger)
+                        </div>
+                        <p class="text-amber-900 text-sm leading-relaxed">${data.crisisMoment}</p>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-stone-200">
+                        <div class="text-xs font-bold text-stone-500 uppercase tracking-widest mb-2">Moonshine Deployment Strategy</div>
+                        <p class="text-stone-700 text-sm font-bold bg-stone-100 p-3 rounded border border-stone-200">
+                            ${data.solution}
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function populateTable() {
+            const tbody = document.getElementById('partner-table-body');
+            document.getElementById('partner-count').innerText = partners.length;
+            
+            let html = '';
+            partners.forEach(p => {
+                html += `
+                    <tr class="hover:bg-stone-50 transition-colors">
+                        <td class="p-4 border-b border-stone-100 font-bold text-stone-900 flex items-center gap-2">
+                            <div class="w-2 h-2 rounded-full bg-emerald-500"></div> ${p.name}
+                        </td>
+                        <td class="p-4 border-b border-stone-100 text-stone-600">${p.type}</td>
+                        <td class="p-4 border-b border-stone-100 font-mono text-emerald-700 font-bold">${p.max}</td>
+                        <td class="p-4 border-b border-stone-100 text-stone-600 text-xs">${p.industry}</td>
+                        <td class="p-4 border-b border-stone-100">
+                            <span class="px-2 py-1 rounded text-xs font-bold ${p.startup.includes('Yes') ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-600'}">
+                                ${p.startup}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        // --- CHART INITIALIZATION ---
+        function initCharts() {
+            // Chart 1: Bar Chart (The Float Trap)
+            const ctxFloat = document.getElementById('floatChart').getContext('2d');
+            new Chart(ctxFloat, {
+                type: 'bar',
+                data: {
+                    labels: ['Sourcing/Mfg', 'Transit/Freight', 'Platform Hold', 'Payout/Reinvest'],
+                    datasets: [
+                        {
+                            label: 'Traditional Cash Flow (Days tied up)',
+                            data: [30, 20, 14, 3],
+                            backgroundColor: '#e7e5e4', // stone-200
+                            borderColor: '#d6d3d1',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Moonshine Injected Flow',
+                            data: [30, 20, 0, 1], // Eliminates the 14 day platform hold
+                            backgroundColor: '#059669', // emerald-600
+                            borderColor: '#047857',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // Critical for containers
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'system-ui' } } },
+                        tooltip: { mode: 'index', intersect: false }
+                    },
+                    scales: {
+                        y: { 
+                            beginAtZero: true, 
+                            title: { display: true, text: 'Days Capital is Frozen' },
+                            grid: { color: '#f5f5f4' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Chart 2: Doughnut Chart (Competitor Gap)
+            const ctxComp = document.getElementById('competitorChart').getContext('2d');
+            new Chart(ctxComp, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        'Brokers fighting for Prime A-Paper Loans', 
+                        'Moonshine Blue Ocean (Bleeding Neck Niches)'
+                    ],
+                    datasets: [{
+                        data: [85, 15],
+                        backgroundColor: [
+                            '#e7e5e4', // stone-200 (Boring)
+                            '#f59e0b'  // amber-500 (Opportunity)
+                        ],
+                        hoverOffset: 4,
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // Critical for containers
+                    cutout: '70%',
+                    plugins: {
+                        legend: { 
+                            position: 'bottom', 
+                            labels: { 
+                                boxWidth: 12, 
+                                font: { family: 'system-ui' },
+                                generateLabels: function(chart) {
+                                    const data = chart.data;
+                                    if (data.labels.length && data.datasets.length) {
+                                        return data.labels.map(function(label, i) {
+                                            const meta = chart.getDatasetMeta(0);
+                                            const style = meta.controller.getStyle(i);
+                                            // 16-char logic / wrapping simulation for legend readability
+                                            let shortLabel = label.length > 30 ? label.substring(0, 30) + '...' : label;
+                                            return {
+                                                text: shortLabel + ' (' + data.datasets[0].data[i] + '%)',
+                                                fillStyle: style.backgroundColor,
+                                                strokeStyle: style.borderColor,
+                                                lineWidth: style.borderWidth,
+                                                hidden: isNaN(data.datasets[0].data[i]) || meta.data[i].hidden,
+                                                index: i
+                                            };
+                                        });
+                                    }
+                                    return [];
+                                }
+                            } 
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.label + ': ' + context.parsed + '% of Market Focus';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            selectAvatar('fba'); // Load default avatar
+            populateTable();     // Load CSV data simulation
+            initCharts();        // Render Canvas charts
+        });
+
+    </script>
+</body>
+</html>
